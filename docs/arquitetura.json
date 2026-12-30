@@ -1,0 +1,88 @@
+{
+ "idioma": "en",
+ "largura": 1180,
+ "altura": 200,
+ "caixas": [
+  {
+   "id": "alert",
+   "estilo": "destaque",
+   "titulo": "Alert",
+   "linhas": [
+    "monitoring or customer"
+   ],
+   "x": 30,
+   "y": 60,
+   "w": 220,
+   "h": 92
+  },
+  {
+   "id": "pd",
+   "estilo": "destaque",
+   "titulo": "PagerDuty",
+   "linhas": [
+    "schedules \u00b7 escalation",
+    "Terraform"
+   ],
+   "x": 330,
+   "y": 60,
+   "w": 220,
+   "h": 92
+  },
+  {
+   "id": "resp",
+   "estilo": "destaque",
+   "titulo": "On-call engineer",
+   "linhas": [
+    "handbook",
+    "and runbooks"
+   ],
+   "x": 630,
+   "y": 60,
+   "w": 220,
+   "h": 92
+  },
+  {
+   "id": "pm",
+   "estilo": "neutra",
+   "titulo": "Post-mortem",
+   "linhas": [
+    "template \u00b7 checker",
+    "actions with owners"
+   ],
+   "x": 930,
+   "y": 60,
+   "w": 220,
+   "h": 92
+  }
+ ],
+ "setas": [
+  {
+   "de": "alert",
+   "para": "pd",
+   "rotulo": "page",
+   "cor": "azul",
+   "fluxo": "An alert opens an incident in PagerDuty."
+  },
+  {
+   "de": "pd",
+   "para": "resp",
+   "rotulo": "call",
+   "cor": "azul",
+   "fluxo": "The engineer on call is paged and, without an answer, the policy escalates."
+  },
+  {
+   "de": "resp",
+   "para": "pm",
+   "rotulo": "learn",
+   "cor": "azul",
+   "fluxo": "After mitigation the report records causes and actions."
+  }
+ ],
+ "textos": [
+  {
+   "x": 30,
+   "y": 185,
+   "texto": "Incident lifecycle"
+  }
+ ]
+}
