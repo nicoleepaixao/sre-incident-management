@@ -14,6 +14,10 @@
 
 Three or four sentences: what happened, who was affected, for how long and how it ended. A reader who stops here should still know the essentials.
 
+## Context
+
+What the system does, in plain words, what normal looks like and what changed.
+
 ## Impact
 
 | Measure | Value |
@@ -23,6 +27,14 @@ Three or four sentences: what happened, who was affected, for how long and how i
 | Duration of customer impact | |
 | SLO error budget consumed | |
 | Money, contracts or data at risk | |
+
+## People involved
+
+Roles, not names.
+
+| Role | Responsibility in this incident |
+|---|---|
+| | |
 
 ## Detection
 
@@ -47,6 +59,20 @@ All times in UTC.
 | Time to acknowledge (detected to acknowledged) | |
 | Time to mitigate (impact starts to mitigated) | |
 | Time to resolve (impact starts to resolved) | |
+
+## Containment and recovery
+
+Every attempt, including the ones that did not work or were discarded.
+
+| Time | Action | Why | Result |
+|---|---|---|---|
+| | | | |
+
+## Communication
+
+| Time | Audience | Message |
+|---|---|---|
+| | | |
 
 ## Root cause and contributing factors
 

@@ -10,6 +10,8 @@ On-call with PagerDuty as code, runbooks for common alerts and blameless post-mo
 
 **[Implementation guide (PDF)](docs/implementation-guide.pdf):** incident fundamentals, reliability metrics (SLI, SLO, MTTA, MTTR), on-call, classification, tools, worked scenarios, handbook, PagerDuty code, runbooks, post-mortems and what was tested.
 
+**[Example post-mortem (PDF)](docs/postmortem-example.pdf):** a fictional incident, written as a finished report.
+
 ## How it works
 
 | Phase | Route |
