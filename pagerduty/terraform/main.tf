@@ -53,14 +53,14 @@ resource "pagerduty_schedule" "secondary" {
 
   layer {
     name                         = "Secondary On-Call"
-    start                        = "2025-01-02T00:00:00-03:00"
-    rotation_virtual_start       = "2025-01-02T00:00:00-03:00"
+    start                        = "2025-01-01T00:00:00-03:00"
+    rotation_virtual_start       = "2025-01-01T00:00:00-03:00"
     rotation_turn_length_seconds = 604800 # 7 days
 
     users = [
       pagerduty_user.users["oncall-secondary"].id,
-      pagerduty_user.users["oncall-primary"].id,
       pagerduty_user.users["oncall-manager"].id,
+      pagerduty_user.users["oncall-primary"].id,
     ]
   }
 }
@@ -161,8 +161,8 @@ resource "pagerduty_service" "production_critical" {
   name                    = "production-critical"
   description             = "Critical production services — P1/P2 incidents"
   escalation_policy       = pagerduty_escalation_policy.p1_p2.id
-  acknowledgement_timeout = 300  # 5 min
-  auto_resolve_timeout    = 1800 # 30 min
+  acknowledgement_timeout = 300    # 5 min
+  auto_resolve_timeout    = "null" # never close an incident that may still be happening
   alert_creation          = "create_alerts_and_incidents"
 
   incident_urgency_rule {
@@ -175,8 +175,8 @@ resource "pagerduty_service" "production_warning" {
   name                    = "production-warning"
   description             = "Warning-level production alerts — P3 incidents"
   escalation_policy       = pagerduty_escalation_policy.p3.id
-  acknowledgement_timeout = 1800  # 30 min
-  auto_resolve_timeout    = 14400 # 4 hours
+  acknowledgement_timeout = 1800 # 30 min
+  auto_resolve_timeout    = "null"
   alert_creation          = "create_alerts_and_incidents"
 
   incident_urgency_rule {
@@ -237,25 +237,4 @@ resource "pagerduty_maintenance_window" "planned" {
     pagerduty_service.production_warning.id,
     pagerduty_service.production_info.id,
   ]
-}
-
-# --- Response Play (P1 Incident Response) ---
-
-resource "pagerduty_response_play" "p1_response" {
-  name        = "P1 Incident Response"
-  description = "Mobilize responders and subscribe the team to P1 incidents"
-  from        = pagerduty_user.users["oncall-manager"].email
-  team        = pagerduty_team.platform.id
-
-  responder {
-    type = "escalation_policy_reference"
-    id   = pagerduty_escalation_policy.p1_p2.id
-  }
-
-  subscriber {
-    type = "team_reference"
-    id   = pagerduty_team.platform.id
-  }
-
-  runnability = "services"
 }

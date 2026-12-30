@@ -19,7 +19,8 @@
 ### 1. Identify the crashing pod
 
 ```bash
-kubectl get pods --all-namespaces --field-selector=status.phase!=Running | grep CrashLoop
+# A crash-looping pod can still be in phase Running, so filter by the STATUS column
+kubectl get pods --all-namespaces | grep CrashLoopBackOff
 ```
 
 ### 2. Check pod events
@@ -57,7 +58,9 @@ kubectl rollout history deployment/<deployment-name> -n <namespace>
 
 # Check if ConfigMap or Secret changed
 kubectl get configmap <name> -n <namespace> -o yaml
-kubectl get secret <name> -n <namespace> -o yaml
+# For a Secret, look at when it changed and never print its content
+kubectl get secret <name> -n <namespace> --show-managed-fields \
+  -o jsonpath='{.metadata.managedFields[*].time}'
 ```
 
 ---

@@ -17,6 +17,14 @@ variable "users" {
     email = string
     role  = string
   }))
+
+  validation {
+    condition = alltrue([
+      for n in ["oncall-primary", "oncall-secondary", "oncall-manager"] : contains([for u in var.users : u.name], n)
+    ])
+    error_message = "users must contain the names oncall-primary, oncall-secondary and oncall-manager, which the schedules refer to."
+  }
+
   default = [
     {
       name  = "oncall-primary"

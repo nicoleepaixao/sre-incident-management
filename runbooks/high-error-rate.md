@@ -31,7 +31,7 @@ kubectl exec -n ingress-nginx deploy/ingress-nginx-controller -- \
 
 ```bash
 # Check which backend is returning errors
-kubectl logs -l app=ingress-nginx -n ingress-nginx --tail=100 | grep " 5[0-9][0-9] "
+kubectl logs -l app.kubernetes.io/name=ingress-nginx -n ingress-nginx --tail=100 | grep " 5[0-9][0-9] "
 
 # Check service endpoints
 kubectl get endpoints <service-name> -n <namespace>

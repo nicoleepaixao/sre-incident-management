@@ -100,7 +100,7 @@ kubectl drain <node-name> --ignore-daemonsets --delete-emptydir-data
 
 - Check cloud provider console for instance health
 - If the instance is terminated, verify the autoscaler replaces it
-- If stuck, manually terminate and let ASG replace:
+- If stuck, terminate it and let the ASG replace it. **This cannot be undone:** check the instance id and that it belongs to an ASG first:
 
 ```bash
 aws ec2 terminate-instances --instance-ids <instance-id>

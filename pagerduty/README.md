@@ -1,109 +1,49 @@
 # PagerDuty as code
 
-## Overview
+Team, on-call schedules, escalation policies, services and Alertmanager integrations, managed with Terraform.
 
-This project demonstrates how to manage PagerDuty incident management infrastructure entirely as code using Terraform. It includes team setup, on-call schedules with weekly rotations, tiered escalation policies (P1 through P5), service definitions with Prometheus/Alertmanager integrations, maintenance windows, and automated response plays for critical incidents.
+**Status:** the configuration passes `terraform validate`. It was not applied to a PagerDuty account.
 
-The `/docs` folder contains a complete on-call handbook and operational runbooks for common production incidents.
+## What it creates
 
----
-
-## Key Information
-
-| | |
+| Resource | Detail |
 |---|---|
-| **Type** | Study / Reference Implementation |
-| **Category** | Process Management — Incident Response |
-| **Provider** | PagerDuty |
-| **IaC Tool** | Terraform |
-| **Status** | Complete |
+| Team and users | three users: `oncall-primary`, `oncall-secondary`, `oncall-manager` |
+| Schedules | primary and secondary rotate weekly and never hold the same person, plus a manager schedule |
+| Escalation | P1-P2, P3 and P4-P5 policies, described in the [handbook](../on-call/handbook.md) |
+| Services | `production-critical`, `production-warning`, `production-info` |
+| Integrations | one Prometheus/Alertmanager key per service |
+| Maintenance window | optional |
 
----
+## Use
 
-## Tech Stack
-
-| Technology | Purpose |
-|---|---|
-| Terraform | Infrastructure as Code |
-| PagerDuty Provider | PagerDuty resource management |
-| HCL | Configuration language |
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- [Terraform](https://developer.hashicorp.com/terraform/downloads) >= 1.5.0
-- A PagerDuty account with an API token (Admin access)
-
-### Steps
-
-1. Clone the repository:
+Requirements: Terraform 1.5 or newer and a PagerDuty API token with admin access.
 
 ```bash
-git clone https://github.com/nicoleepaixao/pagerduty-terraform.git
-cd pagerduty-terraform/terraform
-```
-
-2. Create a `terraform.tfvars` file:
-
-```hcl
-pagerduty_token = "your-pagerduty-api-token"
-
-team_name = "Platform Engineering"
-
-users = [
-  {
-    name  = "Alice Silva"
-    email = "alice@company.com"
-    role  = "user"
-  },
-  {
-    name  = "Bob Santos"
-    email = "bob@company.com"
-    role  = "user"
-  },
-  {
-    name  = "Carol Manager"
-    email = "carol@company.com"
-    role  = "user"
-  }
-]
-
-timezone      = "America/Sao_Paulo"
-slack_channel = "#incident-response"
-```
-
-3. Initialize and apply:
-
-```bash
+cd terraform
+export TF_VAR_pagerduty_token   # set it in your shell, never in a file
 terraform init
 terraform plan
 terraform apply
 ```
 
-4. Get the integration keys for Alertmanager:
+To use real people, set `users` in a `terraform.tfvars` file. Keep the three names, because the schedules refer to them, and change the e-mails:
 
-```bash
-terraform output -json critical_integration_key
-terraform output -json warning_integration_key
-terraform output -json info_integration_key
+```hcl
+users = [
+  { name = "oncall-primary", email = "primary@example.com", role = "user" },
+  { name = "oncall-secondary", email = "secondary@example.com", role = "user" },
+  { name = "oncall-manager", email = "manager@example.com", role = "user" },
+]
 ```
 
----
+Read the integration keys after applying. They are secrets:
 
-## Features
+```bash
+terraform output -raw critical_integration_key
+```
 
-- Team and user management with role-based membership
-- Three on-call schedules: primary (weekly), secondary (offset by 1 day), manager (static)
-- Tiered escalation policies: P1-P2 (5/15/30 min), P3 (30 min/2h), P4-P5 (next business day)
-- Three services with different urgency levels and timeout configurations
-- Prometheus/Alertmanager integration for each service
-- Maintenance window resource for planned downtime
-- P1 response play with auto-responder mobilization
-- Complete on-call handbook with priority definitions and handoff procedures
-- Five operational runbooks for common Kubernetes incidents
+## Not included
 
----
-
+- **Incident Workflows.** PagerDuty retired Response Plays, so none is created. Add an Incident Workflow if your plan offers it.
+- **Slack.** Connect it in PagerDuty; this code does not configure it.

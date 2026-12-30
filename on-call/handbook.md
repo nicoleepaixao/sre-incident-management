@@ -19,9 +19,9 @@ You are not expected to fix everything alone. You are expected to own the respon
 
 | Priority | Description | Response Time | Examples | Escalation |
 |----------|-------------|---------------|----------|------------|
-| **P1** | Critical — full outage or data loss | 5 min ack | Production down, data corruption, security breach | Immediate: primary → secondary (15min) → manager (30min). Loop 3x. |
+| **P1** | Critical — full outage or data loss | 5 min ack | Production down, data corruption, security breach | Primary at once, secondary after 5 min, manager after 20 min. Repeats 3 times. |
 | **P2** | High — major feature degraded | 5 min ack | Payment processing failing, auth service down, >10% error rate | Same as P1 |
-| **P3** | Medium — partial degradation | 30 min ack | Elevated latency, non-critical service degraded, disk >85% | Primary (30min) → manager (2h). Loop 2x. |
+| **P3** | Medium — partial degradation | 30 min ack | Elevated latency, non-critical service degraded, disk >85% | Primary at once, manager after 30 min. Repeats 2 times. |
 | **P4** | Low — minor issue | Next business day | Certificate expiring in 30 days, non-critical pod restart, cosmetic bug | Primary on-call, next business day |
 | **P5** | Informational — no user impact | Next business day | Log noise, minor config drift, dependency update available | Primary on-call, next business day |
 
@@ -31,17 +31,20 @@ You are not expected to fix everything alone. You are expected to own the respon
 
 ### P1-P2 (Critical / High)
 
-1. Alert fires → primary on-call is paged
-2. **5 minutes** — if not acknowledged, escalates to secondary on-call
-3. **15 minutes** — if still unacknowledged, escalates to manager
-4. **30 minutes** — if unresolved, manager is paged again. Loops 3 times.
-5. P1 triggers the **P1 Incident Response Play**: auto-adds all responders and notifies the team Slack channel
+Times count from the alert and apply while nobody acknowledges.
+
+1. **0 min:** primary on-call is paged
+2. **5 min:** secondary on-call is paged
+3. **20 min:** manager is paged
+4. **50 min:** the policy starts again, 3 times in total after the first
+
+An acknowledgement stops the escalation. If the incident is not resolved 5 minutes later, it triggers again.
 
 ### P3 (Medium)
 
-1. Alert fires → primary on-call is paged
-2. **30 minutes** — if not acknowledged, escalates to manager
-3. **2 hours** — if unresolved, manager is paged again. Loops 2 times.
+1. **0 min:** primary on-call is paged
+2. **30 min:** manager is paged
+3. **150 min:** the policy starts again, 2 times in total after the first
 
 ### P4-P5 (Low / Informational)
 

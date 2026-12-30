@@ -60,8 +60,9 @@ kubectl get challenges --all-namespaces
 # Delete the old CertificateRequest to trigger a new one
 kubectl delete certificaterequest <name> -n <namespace>
 
-# Force renewal by deleting the secret (cert-manager will recreate it)
-kubectl delete secret <tls-secret-name> -n <namespace>
+# Force renewal with the cert-manager CLI. Do not delete the TLS secret:
+# the site would have no certificate until the new one is issued
+cmctl renew <cert-name> -n <namespace>
 
 # Watch for the new certificate
 kubectl get certificates -n <namespace> --watch
