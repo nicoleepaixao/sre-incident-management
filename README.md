@@ -8,7 +8,7 @@ On-call with PagerDuty as code, runbooks for common alerts and blameless post-mo
 
 **[Architecture diagrams (PDF)](docs/architecture-diagrams.pdf):** lifecycle, escalation, rotation and checks in CI.
 
-**[Implementation guide (PDF)](docs/implementation-guide.pdf):** incident fundamentals, worked scenarios, handbook, PagerDuty code, runbooks, post-mortems and what was tested.
+**[Implementation guide (PDF)](docs/implementation-guide.pdf):** incident fundamentals, reliability metrics (SLI, SLO, MTTA, MTTR), on-call, classification, tools, worked scenarios, handbook, PagerDuty code, runbooks, post-mortems and what was tested.
 
 ## How it works
 
@@ -25,6 +25,27 @@ On-call with PagerDuty as code, runbooks for common alerts and blameless post-mo
 | P1, P2 | at once | secondary at 5 min | manager at 20 min | 3 times |
 | P3 | at once | manager at 30 min | | 2 times |
 | P4, P5 | low urgency, office hours | | | none |
+
+## Classification
+
+| Priority | Example | Response |
+|---|---|---|
+| P1 | site down, data exposed | page at once |
+| P2 | payments failing for part of the users | page at once |
+| P3 | slowness with a workaround | page, resolve in the shift |
+| P4 | certificate expiring in 30 days | next business day |
+| P5 | log noise | backlog |
+
+## Post-mortem templates
+
+| Template | Use for |
+|---|---|
+| [Full](postmortem/templates/incident-full.md) | SEV1 and SEV2 |
+| [Lightweight](postmortem/templates/incident-lightweight.md) | SEV3 and SEV4 |
+| [Security](postmortem/templates/security-incident.md) | data exposure or unauthorised access |
+| [Customer report](postmortem/templates/customer-report.md) | the version sent to a customer |
+
+A [filled example](postmortem/examples/2026-01-14-checkout-errors.md) and a [writing guide](postmortem/writing-guide.md) come with them.
 
 ## What is in the repository
 
