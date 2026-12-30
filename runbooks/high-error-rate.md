@@ -19,7 +19,8 @@
 ### 1. Confirm the error rate
 
 ```bash
-# Check ingress controller metrics (NGINX example)
+# Check ingress controller metrics (NGINX example). The controller only exposes them when
+# started with --enable-metrics=true (Helm value controller.metrics.enabled=true)
 kubectl exec -n ingress-nginx deploy/ingress-nginx-controller -- \
   curl -s localhost:10254/metrics | grep nginx_ingress_controller_requests
 

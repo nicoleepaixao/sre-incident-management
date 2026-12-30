@@ -2,7 +2,7 @@
 
 On-call with PagerDuty as code, runbooks for common alerts and blameless post-mortems.
 
-**Status:** tests and `terraform validate` run in CI on every push. The Terraform was not applied to a PagerDuty account, and the runbook commands were not executed against a cluster.
+**Status:** tests and `terraform validate` run in CI on every push. The cluster commands in the runbooks were tested on a local kind cluster with simulated failures; the AWS commands and the certificate DNS and HTTP challenges were not. The Terraform was not applied to a PagerDuty account.
 
 ![Incident lifecycle](docs/architecture-overview.png)
 

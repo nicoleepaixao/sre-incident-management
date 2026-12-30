@@ -19,8 +19,9 @@
 ### 1. Identify the crashing pod
 
 ```bash
-# A crash-looping pod can still be in phase Running, so filter by the STATUS column
-kubectl get pods --all-namespaces | grep CrashLoopBackOff
+# A crash-looping pod can still be in phase Running, so filter by the STATUS column.
+# Between two restarts the same pod shows Error instead of CrashLoopBackOff
+kubectl get pods --all-namespaces | grep -E "CrashLoopBackOff|Error"
 ```
 
 ### 2. Check pod events
@@ -36,7 +37,7 @@ kubectl describe pod <pod-name> -n <namespace>
 # Current crash attempt
 kubectl logs <pod-name> -n <namespace>
 
-# Previous crash (most useful)
+# Previous crash (most useful). If the old container was already removed, wait for the next restart
 kubectl logs <pod-name> -n <namespace> --previous
 ```
 
